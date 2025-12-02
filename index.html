@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VegRas Pro Supply — Freshness Delivered Daily (HoReCa)</title>
+  <meta name="description" content="B2B online grocery for HoReCa — Indian + English vegetables & fruits, bulk pricing, GST billing, daily delivery." />
+  <style>
+    :root{
+      --green:#1b7a39;
+      --accent:#ff8a00;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f6faf5;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 6px 18px rgba(16,24,40,0.06);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#fff);color:#0f172a}
+    header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,0.98);backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid #eef2f6}
+    .container{max-width:1200px;margin:0 auto;padding:0 16px}
+    .nav{display:flex;align-items:center;gap:16px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--green),#16a085);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .title{font-weight:700;font-size:18px}
+    .tag{font-size:12px;color:var(--muted)}
+
+    /* Search */
+    .search-area{display:flex;gap:12px;flex:1;align-items:center}
+    .search{flex:1;display:flex;align-items:center;background:var(--glass);padding:8px;border-radius:10px;border:1px solid #e6eee4}
+    .search input{border:0;background:transparent;padding:8px;font-size:14px;outline: none}
+    .actions{display:flex;gap:8px;align-items:center}
+    .btn{background:var(--green);color:white;padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
+    .btn.secondary{background:#fff;border:1px solid #d1e7d4;color:var(--green)}
+
+    /* Hero */
+    .hero{padding:24px 0;display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center}
+    .hero-card{background:linear-gradient(180deg,#fff,#f6fff6);padding:22px;border-radius:14px;box-shadow:var(--shadow);}
+    .hero h1{margin:0;font-size:28px}
+    .hero p{color:var(--muted);margin-top:8px}
+    .quick-cats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .chip{background:#fff;padding:8px 10px;border-radius:999px;border:1px solid #eef6ee;font-weight:600}
+
+    /* Right card */
+    .quick-stats{background:#fff;padding:14px;border-radius:12px;box-shadow:var(--shadow)}
+    .stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eef4ec}
+    .stat:last-child{border-bottom:0}
+
+    /* Layout */
+    main{padding:18px 0}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .left{min-width:0}
+
+    /* Filters */
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .select, .input, .price-range{background:#fff;padding:8px;border-radius:8px;border:1px solid #eef4ec}
+
+    /* Product grid */
+    .products{display:grid;grid-template-columns:repeat(auto-fill, minmax(220px,1fr));gap:14px}
+    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .name{font-weight:700}
+    .price{color:var(--green);font-weight:700}
+    .mini{font-size:12px;color:var(--muted)}
+    .card .row{display:flex;gap:8px;align-items:center;margin-top:8px}
+    .qty{display:flex;align-items:center;gap:6px}
+    .input-small{width:72px;padding:6px;border-radius:8px;border:1px solid #eef4ec}
+    .add{margin-left:auto}
+
+    /* Cart */
+    .cart{position:sticky;top:86px;background:#fff;padding:14px;border-radius:12px;box-shadow:var(--shadow)}
+    .cart h3{margin:0 0 8px 0}
+    .cart-list{max-height:320px;overflow:auto}
+    .cart-item{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #eef4ec}
+    .cart-item img{width:48px;height:48px;object-fit:cover;border-radius:6px}
+    .cart-footer{margin-top:10px}
+
+    /* Footer */
+    footer{margin-top:40px;padding:30px 0;border-top:1px solid #eef2f6;background:linear-gradient(180deg,#fff,#fbfff9)}
+    .footer-grid{display:flex;gap:24px;flex-wrap:wrap}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .cart{position:static}
+    }
+
+    /* Micro helpers */
+    .muted{color:var(--muted)}
+    .pill{background:#f0fff3;padding:6px 8px;border-radius:999px;color:var(--green);font-weight:600}
+    .badge{background:var(--accent);color:white;padding:4px 6px;border-radius:6px;font-size:12px}
+
+    /* Modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(10,10,10,0.45);display:flex;align-items:center;justify-content:center}
+    .modal{background:white;padding:18px;border-radius:12px;max-width:680px;width:96%;box-shadow:0 12px 40px rgba(2,6,23,0.2)}
+    .modal h2{margin:0}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">VR</div>
+        <div>
+          <div class="title">VegRas Pro Supply</div>
+          <div class="tag">HoReCa — Freshness Delivered Daily</div>
+        </div>
+      </div>
+
+      <div class="search-area">
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="margin-right:8px"><path d="M21 21l-4.35-4.35" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="#94a3b8" stroke-width="1.6"></circle></svg>
+          <input id="searchInput" placeholder="Search vegetables, fruits, varieties... (e.g. Broccoli, Tomato)" />
+        </div>
+        <div class="actions">
+          <button class="btn" id="bulkBtn">Bulk Enquiry</button>
+          <button class="btn secondary" id="whatsBtn">WhatsApp</button>
+        </div>
+      </div>
+
+      <div style="margin-left:12px;display:flex;gap:10px;align-items:center">
+        <div class="pill">Daily Delivery</div>
+        <div class="badge">FSSAI</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container hero">
+    <div class="hero-card">
+      <h1>Freshness Delivered Daily — Trusted by Hotels & Restaurants</h1>
+      <p>VegRas Pro supplies premium Indian & imported vegetables and fruits with cold-chain sourcing, graded packs, and GST invoicing. Place single orders or subscribe for daily/weekly delivery.</p>
+
+      <div class="quick-cats">
+        <div class="chip">Indian Vegetables</div>
+        <div class="chip">English & Exotic</div>
+        <div class="chip">Indian Fruits</div>
+        <div class="chip">Imported Fruits</div>
+        <div class="chip">Herbs & Microgreens</div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;gap:8px">
+        <button class="btn" onclick="openCheckout()">Start Order</button>
+        <button class="btn secondary" onclick="openBulk()">Request Bulk Price</button>
+      </div>
+    </div>
+
+    <aside class="quick-stats">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-weight:700">Trusted by</div>
+          <div class="muted">1000+ HoReCa kitchens</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:800;font-size:20px">98%</div>
+          <div class="muted">On-time delivery</div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="stat"><div class="muted">Min order</div><div>₹500</div></div>
+        <div class="stat"><div class="muted">Cold-chain</div><div>24–48 hrs</div></div>
+        <div class="stat"><div class="muted">GST invoices</div><div>Available</div></div>
+      </div>
+    </aside>
+  </div>
+
+  <main class="container">
+    <div class="grid">
+      <section class="left">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="margin:0">Products</h2>
+          <div class="muted">Showing <span id="count">0</span> items</div>
+        </div>
+
+        <div class="filters">
+          <select id="categoryFilter" class="select">
+            <option value="all">All categories</option>
+            <option value="indian_veg">Indian Vegetables</option>
+            <option value="english_veg">English / Exotic Vegetables</option>
+            <option value="indian_fruit">Indian Fruits</option>
+            <option value="imported_fruit">Imported Fruits</option>
+          </select>
+          <select id="sortFilter" class="select">
+            <option value="popular">Sort: Popular</option>
+            <option value="price_asc">Price: Low → High</option>
+            <option value="price_desc">Price: High → Low</option>
+          </select>
+          <input id="minPrice" class="input" placeholder="Min price (₹)" />
+          <input id="maxPrice" class="input" placeholder="Max price (₹)" />
+          <div style="margin-left:auto"><button class="btn secondary" id="resetFilters">Reset</button></div>
+        </div>
+
+        <div class="products" id="products"></div>
+      </section>
+
+      <aside>
+        <div class="cart">
+          <h3>Your Cart</h3>
+          <div class="muted">Min order ₹500 for delivery</div>
+          <div class="cart-list" id="cartList"></div>
+          <div class="cart-footer">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+              <div>
+                <div class="muted">Subtotal</div>
+                <div id="subtotal">₹0</div>
+              </div>
+              <div>
+                <button class="btn" onclick="openCheckout()">Checkout</button>
+              </div>
+            </div>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button class="btn secondary" onclick="applyGST()">GST Billing</button>
+              <button class="btn secondary" onclick="toggleSubscription()">Subscribe</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;background:#fff;padding:12px;border-radius:12px;box-shadow:var(--shadow);">
+          <div style="font-weight:700">Need large quantities?</div>
+          <div class="muted">Use Bulk Enquiry to get special pricing and logistics.</div>
+          <div style="margin-top:8px"><button class="btn" onclick="openBulk()">Bulk Enquiry</button></div>
+        </div>
+
+      </aside>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div style="flex:1">
+            <div style="font-weight:800">VegRas Pro Supply</div>
+            <div class="muted">Premium produce for professional kitchens. Cold-chain assured • Daily delivery • GST invoicing</div>
+          </div>
+
+          <div style="min-width:220px">
+            <div style="font-weight:700">Contact</div>
+            <div class="muted">Phone: +91 98765 43210</div>
+            <div class="muted">Email: sales@vegras.in</div>
+          </div>
+
+          <div style="min-width:220px">
+            <div style="font-weight:700">Quick links</div>
+            <div class="muted">About • Products • Bulk • Contact</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal placeholders -->
+  <div id="modalRoot" style="display:none"></div>
+
+  <script>
+    // Sample product data (Indian + English veg & fruits)
+    const PRODUCTS = [
+      // Indian Vegetables
+      {id: 'potato',title:'Potato',cat:'indian_veg',price:30,unit:'kg',min:10,desc:'Common potato, graded, farm fresh',img:'https://images.unsplash.com/photo-1506807803488-8eafc1536b53?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1'},
+      {id: 'onion',title:'Onion',cat:'indian_veg',price:35,unit:'kg',min:10,desc:'Red onions, bulk sacks',img:'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2'},
+      {id: 'tomato',title:'Tomato',cat:'indian_veg',price:40,unit:'kg',min:5,desc:'Tomato — vine ripened',img:'https://images.unsplash.com/photo-1589923188900-7b7d3c8d1a56?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3'},
+      {id: 'brinjal',title:'Brinjal (Eggplant)',cat:'indian_veg',price:45,unit:'kg',min:5,desc:'Purple aubergine',img:'https://images.unsplash.com/photo-1528825871115-3581a5387919?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=4'},
+      {id: 'cabbage',title:'Cabbage',cat:'indian_veg',price:25,unit:'kg',min:5,desc:'Green cabbage, whole heads',img:'https://images.unsplash.com/photo-1574226516831-e1dff420e10d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5'},
+      {id: 'ladyfinger',title:'Lady Finger (Okra)',cat:'indian_veg',price:55,unit:'kg',min:3,desc:'Fresh okra',img:'https://images.unsplash.com/photo-1617191512199-0b5b4f5a5fff?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6'},
+      {id: 'bottle_gourd',title:'Bottle Gourd',cat:'indian_veg',price:30,unit:'kg',min:5,desc:'Lauki / bottle gourd',img:'https://images.unsplash.com/photo-1542736667-069246bdbc6d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7'},
+      {id: 'cauli',title:'Cauliflower',cat:'indian_veg',price:60,unit:'kg',min:3,desc:'White cauliflower',img:'https://images.unsplash.com/photo-1582515073490-399813a6a255?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8'},
+
+      // English / Exotic Vegetables
+      {id: 'broccoli',title:'Broccoli',cat:'english_veg',price:140,unit:'kg',min:1,desc:'Tight heads, export grade',img:'https://images.unsplash.com/photo-1582515073490-399813a6a255?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=9'},
+      {id: 'zucchini',title:'Zucchini (Green)',cat:'english_veg',price:160,unit:'kg',min:1,desc:'Green zucchini',img:'https://images.unsplash.com/photo-1604908177227-3d84f2f0b1c7?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=10'},
+      {id: 'lettuce',title:'Lettuce (Iceberg)',cat:'english_veg',price:120,unit:'unit',min:10,desc:'Iceberg heads',img:'https://images.unsplash.com/photo-1542444459-db2b8d6c2d8a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=11'},
+      {id: 'mushroom',title:'Mushroom (Button)',cat:'english_veg',price:180,unit:'kg',min:1,desc:'Cleaned button mushrooms',img:'https://images.unsplash.com/photo-1627308595240-4702b40b8a6b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=12'},
+
+      // Indian Fruits
+      {id: 'apple',title:'Apple (Shimla)',cat:'indian_fruit',price:160,unit:'kg',min:5,desc:'Fresh Shimla apples',img:'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=13'},
+      {id: 'banana',title:'Banana (Cavendish)',cat:'indian_fruit',price:35,unit:'dozen',min:2,desc:'Sweet bananas, bunches',img:'https://images.unsplash.com/photo-1574226516831-e1dff420e10d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=14'},
+      {id: 'papaya',title:'Papaya',cat:'indian_fruit',price:40,unit:'kg',min:2,desc:'Ripe papaya',img:'https://images.unsplash.com/photo-1582719478250-2d8c9b6b7b6a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=15'},
+      {id: 'watermelon',title:'Watermelon',cat:'indian_fruit',price:20,unit:'kg',min:5,desc:'Seasonal watermelon',img:'https://images.unsplash.com/photo-1560807707-8cc77767d783?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=16'},
+
+      // Imported Fruits
+      {id: 'kiwi',title:'Kiwi',cat:'imported_fruit',price:200,unit:'tray',min:1,desc:'Imported kiwis, tray',img:'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=17'},
+      {id: 'dragon',title:'Dragon Fruit',cat:'imported_fruit',price:220,unit:'kg',min:1,desc:'Vibrant dragon fruit',img:'https://images.unsplash.com/photo-1604581890342-3f6f6fb0f7eb?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=18'},
+      {id: 'blueberry',title:'Blueberries',cat:'imported_fruit',price:350,unit:'125g',min:10,desc:'Punnets of blueberries',img:'https://images.unsplash.com/photo-1502741126161-b048400d6c96?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=19'},
+      {id: 'avocado',title:'Avocado',cat:'imported_fruit',price:260,unit:'unit',min:5,desc:'Creamy avocados',img:'https://images.unsplash.com/photo-1547516508-e910f2f0f4b6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=20'},
+    ];
+
+    // App state
+    let state = {
+      products: PRODUCTS.slice(),
+      cart: {},
+      gstApplied: false,
+      subscription: false
+    };
+
+    function formatINR(x){return '₹'+Number(x).toLocaleString('en-IN')}
+
+    // Render products
+    function renderProducts(){
+      const el = document.getElementById('products');
+      el.innerHTML = '';
+      let list = state.products.slice();
+
+      // search
+      const q = (document.getElementById('searchInput').value||'').trim().toLowerCase();
+      if(q) list = list.filter(p=> (p.title+' '+p.desc).toLowerCase().includes(q));
+
+      // filters
+      const cat = document.getElementById('categoryFilter').value;
+      if(cat !== 'all') list = list.filter(p=>p.cat===cat);
+      const minP = Number(document.getElementById('minPrice').value||0);
+      const maxP = Number(document.getElementById('maxPrice').value||0);
+      if(minP) list = list.filter(p=>p.price>=minP);
+      if(maxP) list = list.filter(p=>p.price<=maxP);
+
+      // sort
+      const sort = document.getElementById('sortFilter').value;
+      if(sort==='price_asc') list.sort((a,b)=>a.price-b.price);
+      if(sort==='price_desc') list.sort((a,b)=>b.price-a.price);
+
+      document.getElementById('count').innerText = list.length;
+
+      list.forEach(p=>{
+        const card = document.createElement('div');card.className='card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.title}" loading="lazy" />
+          <div class="meta">
+            <div>
+              <div class="name">${p.title}</div>
+              <div class="mini">${p.desc}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">${formatINR(p.price)} / ${p.unit}</div>
+              <div class="mini">Min ${p.min} ${p.unit}</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="qty">
+              <input class="input-small" type="number" min="${p.min}" value="${p.min}" id="qty_${p.id}" />
+            </div>
+            <div class="add">
+              <button class="btn" onclick="addToCart('${p.id}')">Add</button>
+            </div>
+          </div>
+        `;
+        el.appendChild(card);
+      });
+    }
+
+    // Cart functions
+    function addToCart(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      const qty = Number(document.getElementById('qty_'+id).value||p.min);
+      if(qty < p.min) {alert('Minimum order for '+p.title+' is '+p.min+' '+p.unit);return}
+      if(state.cart[id]) state.cart[id].qty += qty; else state.cart[id] = {product:p,qty:qty};
+      renderCart();
+    }
+
+    function renderCart(){
+      const el = document.getElementById('cartList'); el.innerHTML='';
+      let subtotal = 0; for(const k in state.cart){
+        const it = state.cart[k]; const p=it.product; const line = it.qty * p.price; subtotal += line;
+        const div = document.createElement('div'); div.className='cart-item';
+        div.innerHTML = `
+          <img src="${p.img}" alt="${p.title}" />
+          <div style="flex:1">
+            <div style="font-weight:700">${p.title}</div>
+            <div class="mini">${it.qty} ${p.unit} • ${formatINR(p.price)} each</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:700">${formatINR(line)}</div>
+            <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px">
+              <button class="btn secondary" onclick="decrease('${k}')">-</button>
+              <button class="btn secondary" onclick="increase('${k}')">+</button>
+              <button class="btn secondary" onclick="removeItem('${k}')">Remove</button>
+            </div>
+          </div>
+        `;
+        el.appendChild(div);
+      }
+      document.getElementById('subtotal').innerText = formatINR(subtotal);
+    }
+    function decrease(k){ state.cart[k].qty = Math.max(state.cart[k].product.min, state.cart[k].qty-1); renderCart(); }
+    function increase(k){ state.cart[k].qty = state.cart[k].qty+1; renderCart(); }
+    function removeItem(k){ delete state.cart[k]; renderCart(); }
+
+    // Checkout (simple modal)
+    function openCheckout(){
+      const subtotal = Object.values(state.cart).reduce((s,it)=>s + it.qty*it.product.price,0);
+      if(subtotal < 500){ if(!confirm('Cart subtotal is '+formatINR(subtotal)+'. Min order for delivery is ₹500. Continue to checkout?')) return}
+      const root = document.getElementById('modalRoot'); root.style.display='block';
+      root.innerHTML = `
+        <div class="modal-backdrop" onclick="closeModal(event)">
+          <div class="modal" onclick="event.stopPropagation()">
+            <h2>Checkout</h2>
+            <div class="muted">Subtotal: ${formatINR(subtotal)}</div>
+            <div style="margin-top:12px">
+              <label>Company / Hotel name</label><br/>
+              <input id="coName" style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #eef4ec" />
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <input id="gstNumber" placeholder="GSTIN (optional)" style="flex:1;padding:8px;border-radius:8px;border:1px solid #eef4ec" />
+              <input id="phone" placeholder="Contact phone" style="width:160px;padding:8px;border-radius:8px;border:1px solid #eef4ec" />
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+              <button class="btn secondary" onclick="closeModal()">Cancel</button>
+              <button class="btn" onclick="placeOrder()">Place Order</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function closeModal(e){ document.getElementById('modalRoot').style.display='none'; document.getElementById('modalRoot').innerHTML=''; }
+
+    function placeOrder(){
+      const co = document.getElementById('coName').value||'--';
+      const phone = document.getElementById('phone').value||'--';
+      const gst = document.getElementById('gstNumber').value||'--';
+      const order = {
+        company:co, phone:phone, gst:gst,
+        items: Object.values(state.cart).map(it=>({id:it.product.id,name:it.product.title,qty:it.qty,unit:it.product.unit,price:it.product.price}))
+      };
+      // Simulate order placed
+      alert('Order placed.\nCompany: '+co+'\nPhone: '+phone+'\nItems: '+order.items.length+'\nWe will email the GST invoice.');
+      // reset cart
+      state.cart = {};
+      renderCart();
+      closeModal();
+    }
+
+    function applyGST(){ state.gstApplied = !state.gstApplied; alert('GST billing ' + (state.gstApplied? 'enabled' : 'disabled')); }
+    function toggleSubscription(){ state.subscription = !state.subscription; alert('Subscription ' + (state.subscription? 'enabled' : 'disabled') + '. We will contact you for a schedule.'); }
+
+    function openBulk(){
+      const root = document.getElementById('modalRoot'); root.style.display='block';
+      root.innerHTML = `
+        <div class="modal-backdrop" onclick="closeModal(event)">
+          <div class="modal" onclick="event.stopPropagation()">
+            <h2>Bulk Enquiry</h2>
+            <div class="muted">Tell us what quantities you need and we will send a custom quote with logistics.</div>
+            <div style="margin-top:10px">
+              <textarea id="bulkMsg" placeholder="e.g. 200 kg onions, 50 kg potatoes, delivery to Mumbai, daily" style="width:100%;height:120px;padding:8px;border-radius:8px;border:1px solid #eef4ec"></textarea>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+              <button class="btn secondary" onclick="closeModal()">Cancel</button>
+              <button class="btn" onclick="sendBulk()">Send Enquiry</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function sendBulk(){ const msg = document.getElementById('bulkMsg').value||'--'; alert('Bulk enquiry sent:\n'+msg); closeModal(); }
+
+    // Small helpers
+    document.getElementById('searchInput').addEventListener('input', ()=>renderProducts());
+    document.getElementById('categoryFilter').addEventListener('change', ()=>renderProducts());
+    document.getElementById('sortFilter').addEventListener('change', ()=>renderProducts());
+    document.getElementById('minPrice').addEventListener('input', ()=>renderProducts());
+    document.getElementById('maxPrice').addEventListener('input', ()=>renderProducts());
+    document.getElementById('resetFilters').addEventListener('click', ()=>{ document.getElementById('categoryFilter').value='all'; document.getElementById('sortFilter').value='popular'; document.getElementById('minPrice').value=''; document.getElementById('maxPrice').value=''; renderProducts(); });
+    document.getElementById('bulkBtn').addEventListener('click', openBulk);
+    document.getElementById('whatsBtn').addEventListener('click', ()=>{ window.open('https://wa.me/919876543210?text=Hello%20VegRas%20Pro%20—%20I%20have%20a%20business%20enquiry','_blank')});
+
+    // Initialize
+    renderProducts(); renderCart();
+
+  </script>
+</body>
+</html>
